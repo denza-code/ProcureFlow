@@ -1,0 +1,105 @@
+﻿@page
+@model ProcureFlow.Web.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="row justify-content-center g-4">
+    <div class="col-lg-5">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <span class="badge text-bg-primary mb-3">Secure sign in</span>
+                <h1 class="h3 mb-3">Welcome back</h1>
+                <p class="text-muted">Sign in to access ProcureFlow.</p>
+
+                <form id="account" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username"
+                               aria-required="true" placeholder="name@example.com" />
+                        <label asp-for="Input.Email">Email</label>
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password"
+                               aria-required="true" placeholder="password" />
+                        <label asp-for="Input.Password">Password</label>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label asp-for="Input.RememberMe" class="form-check-label">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button id="login-submit" type="submit" class="w-100 btn btn-primary btn-lg">
+                        Log in
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-6">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <span class="badge text-bg-success mb-3">Portfolio demo</span>
+                <h2 class="h3">Explore ProcureFlow</h2>
+                <p class="text-muted">
+                    Choose a demo role. The button fills in the login details; then click <strong>Log in</strong>.
+                </p>
+
+                <div class="d-grid gap-3">
+                    <button type="button"
+                            class="btn btn-outline-primary text-start p-3 demo-login"
+                            data-demo-email="admin@procureflow.local"
+                            data-demo-password="AdminDemo!2026">
+                        <span class="fw-semibold d-block">Administrator demo</span>
+                        <small>Full access: suppliers, catalog, requests, orders and invoices.</small>
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-success text-start p-3 demo-login"
+                            data-demo-email="manager@procureflow.local"
+                            data-demo-password="ManagerDemo!2026">
+                        <span class="fw-semibold d-block">Manager demo</span>
+                        <small>Review and approve or reject purchase requests.</small>
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary text-start p-3 demo-login"
+                            data-demo-email="employee@procureflow.local"
+                            data-demo-password="EmployeeDemo!2026">
+                        <span class="fw-semibold d-block">Employee demo</span>
+                        <small>Create and submit purchase requests.</small>
+                    </button>
+                </div>
+
+                <p class="small text-muted mt-4 mb-0">
+                    This is a portfolio application with sample data only.
+                </p>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.querySelectorAll(".demo-login").forEach(button => {
+            button.addEventListener("click", () => {
+                document.getElementById("Input_Email").value = button.dataset.demoEmail;
+                document.getElementById("Input_Password").value = button.dataset.demoPassword;
+                document.getElementById("Input_RememberMe").checked = false;
+
+                document.getElementById("Input_Password").focus();
+            });
+        });
+    </script>
+}

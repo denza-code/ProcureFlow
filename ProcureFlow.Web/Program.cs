@@ -17,8 +17,16 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 // Reads APPLICATIONINSIGHTS_CONNECTION_STRING from Azure App Service.
 // No visitor identity or application secrets are recorded here.
-builder.Services.AddApplicationInsightsTelemetry();
+var applicationInsightsConnectionString =
+    builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
 
+if (!string.IsNullOrWhiteSpace(applicationInsightsConnectionString))
+{
+    builder.Services.AddApplicationInsightsTelemetry(options =>
+    {
+        options.ConnectionString = applicationInsightsConnectionString;
+    });
+}
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
